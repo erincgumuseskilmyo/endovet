@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect x="6" y="6" width="148" height="148" rx="34" fill="url(#bg)"/>
+  <circle cx="34" cy="28" r="14" fill="#ffffff" opacity="0.22"/>
+  <g filter="url(#sh)">
+    
+      <path d="M40 94 C40 62 72 44 98 62 C78 66 74 84 86 104 C64 118 40 112 40 94 Z" fill="#f472b6" stroke="#fff" stroke-width="3"/>
+      <circle cx="108" cy="64" r="22" fill="#ffffff" stroke="#f59e0b" stroke-width="4"/>
+      <circle cx="108" cy="64" r="10" fill="#fbbf24"/>
+      <path d="M108 26 L112 36 L122 36 L114 42 L117 52 L108 46 L99 52 L102 42 L94 36 L104 36 Z" fill="#f59e0b"/>
+    
+  </g>
+</svg>

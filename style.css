@@ -1,0 +1,1259 @@
+:root {
+  --duo-green: #58cc02;
+  --duo-green-dark: #46a302;
+  --duo-green-soft: #d7ffb8;
+  --duo-blue: #1cb0f6;
+  --duo-blue-dark: #1489c2;
+  --duo-blue-soft: #ddf4ff;
+  --duo-red: #ff4b4b;
+  --duo-red-dark: #cc3b3b;
+  --duo-red-soft: #ffdfe0;
+  --duo-orange: #ff9600;
+  --duo-gold: #ffc800;
+  --duo-purple: #ce82ff;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f7f7f7;
+  --border: #e5e5e5;
+  --text: #3c3c3c;
+  --text-muted: #777777;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.lesson-streak-pill {
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: #b45309;
+  background: #fef3c7;
+  border: 2px solid #fbbf24;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   5 PEŞ PEŞE DOĞRU: PİKSEL MASKOT "AFERİN!" ANİMASYONU
+   ========================================================= */
+.aferin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(2px);
+  cursor: pointer;
+  animation: aferinFadeIn 0.2s ease-out;
+}
+
+.aferin-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.px-confetti {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  animation: pixelConfettiBurst 1.8s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+.aferin-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: aferinPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.aferin-bubble {
+  background: #ffffff;
+  border: 4px solid #1e293b;
+  box-shadow: 0 8px 0 #1e293b;
+  border-radius: 20px;
+  padding: 14px 28px;
+  text-align: center;
+  position: relative;
+}
+
+.aferin-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 14px solid #1e293b;
+}
+
+.aferin-title {
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--duo-green);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.aferin-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #b45309;
+}
+
+.aferin-mascot {
+  width: 192px;
+  height: 192px;
+  border-radius: 26px;
+  border: 5px solid #1e293b;
+  box-shadow: 0 10px 0 #1e293b, 0 20px 40px rgba(0, 0, 0, 0.3);
+  background: #fef9c3;
+  animation: mascotDance 0.65s ease-in-out infinite;
+}
+
+@keyframes aferinFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes aferinPop {
+  0% { transform: scale(0.45) translateY(40px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes mascotDance {
+  0%, 100% { transform: translateY(0) rotate(-2deg) scale(1); }
+  40% { transform: translateY(-18px) rotate(3deg) scale(1.06); }
+  70% { transform: translateY(-4px) rotate(-1deg) scale(0.98); }
+}
+
+@keyframes pixelConfettiBurst {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) rotate(360deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   DUOLINGO 3-SÜTUNLU ANA İSKELET
+   ========================================================= */
+.duo-app {
+  display: grid;
+  grid-template-columns: 240px 1fr 350px;
+  min-height: 100vh;
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+/* Sol Menü */
+.duo-sidebar {
+  border-right: 2px solid var(--border);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: #fff;
+}
+
+.duo-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 10px 22px;
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--duo-green);
+  letter-spacing: -0.02em;
+}
+
+.logo-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid var(--duo-green);
+}
+
+.duo-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.duo-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.duo-nav-btn:hover {
+  background: var(--surface-muted);
+}
+
+.duo-nav-btn.active {
+  background: var(--duo-blue-soft);
+  border-color: #84d8ff;
+  color: var(--duo-blue-dark);
+}
+
+.nav-ico {
+  font-size: 1.35rem;
+}
+
+.sidebar-footer {
+  padding-top: 12px;
+  border-top: 2px solid var(--border);
+}
+
+.sound-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #fff;
+  font-family: inherit;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.sound-pill:hover {
+  background: var(--surface-muted);
+}
+
+/* Orta Ana Alan */
+.duo-main {
+  padding: 24px 32px 80px;
+  max-width: 780px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.mobile-stats {
+  display: none;
+  justify-content: space-around;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 16px;
+  font-weight: 800;
+}
+
+.page-view {
+  display: none;
+}
+
+.page-view.active {
+  display: block;
+}
+
+/* Maskot Karşılama Balonu */
+.welcome-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  background: #f0fdf4;
+  border: 2px solid #bbf7d0;
+  border-radius: 20px;
+  padding: 16px 20px;
+}
+
+.hero-mascot {
+  width: 78px;
+  height: 78px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 3px solid var(--duo-green);
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.hero-bubble strong {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #166534;
+}
+
+.hero-bubble p {
+  font-size: 0.92rem;
+  color: #15803d;
+  margin-top: 3px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   DUOLINGO ÖĞRENME YOLU (SKILL PATH)
+   ========================================================= */
+.learning-path {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.unit-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.unit-banner {
+  width: 100%;
+  border-radius: 18px;
+  padding: 18px 22px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16);
+}
+
+.unit-banner h3 {
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.unit-banner p {
+  font-size: 0.9rem;
+  opacity: 0.94;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.unit-banner-img {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: #fff;
+  padding: 4px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.unit-nodes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+}
+
+.lesson-node-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.lesson-node-wrap.offset-left { transform: translateX(-54px); }
+.lesson-node-wrap.offset-right { transform: translateX(54px); }
+
+.lesson-node {
+  width: 82px;
+  height: 76px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  color: #fff;
+  position: relative;
+  transition: transform 0.12s ease;
+}
+
+.lesson-node:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.lesson-node:active {
+  transform: translateY(4px);
+}
+
+.lesson-node.completed {
+  background: var(--duo-gold) !important;
+  box-shadow: 0 7px 0 #d9a300 !important;
+}
+
+.lesson-node-label {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text);
+  background: #fff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+}
+
+.node-crown {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  font-size: 1.25rem;
+}
+
+/* =========================================================
+   SAĞ PANEL & HORMON ÖNİZLEME KARTI
+   ========================================================= */
+.duo-right-panel {
+  border-left: 2px solid var(--border);
+  padding: 20px 18px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #fff;
+}
+
+.stats-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.s-badge {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  font-weight: 900;
+  font-size: 0.98rem;
+}
+
+.s-streak { color: var(--duo-orange); }
+.s-xp { color: var(--duo-blue); }
+.s-hearts { color: var(--duo-red); }
+
+.widget-card {
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  background: #fff;
+}
+
+.widget-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.w-title {
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.w-hint, .w-xp-goal {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.spot-visual-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.spot-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.spot-info strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.spot-info span {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--duo-blue-dark);
+  background: var(--duo-blue-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.spot-desc {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface-muted);
+  padding: 9px 12px;
+  border-radius: 12px;
+}
+
+.duo-progress-track {
+  width: 100%;
+  height: 16px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.duo-progress-fill {
+  height: 100%;
+  background: var(--duo-green);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+  position: relative;
+}
+
+.duo-progress-fill::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  right: 8px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+}
+
+.mastery-mini {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* =========================================================
+   DUOLINGO 3B BASILABİLİR BUTONLAR
+   ========================================================= */
+.duo-btn {
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 13px 24px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+
+.duo-btn:active {
+  transform: translateY(3px);
+}
+
+.duo-btn-sm {
+  padding: 9px 16px;
+  font-size: 0.82rem;
+}
+
+.duo-btn-full {
+  width: 100%;
+}
+
+.duo-btn-green {
+  background: var(--duo-green);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--duo-green-dark);
+}
+.duo-btn-green:active { box-shadow: 0 1px 0 var(--duo-green-dark); }
+
+.duo-btn-blue {
+  background: var(--duo-blue);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--duo-blue-dark);
+}
+.duo-btn-blue:active { box-shadow: 0 1px 0 var(--duo-blue-dark); }
+
+.duo-btn-red {
+  background: var(--duo-red);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--duo-red-dark);
+}
+.duo-btn-red:active { box-shadow: 0 1px 0 var(--duo-red-dark); }
+
+.duo-btn:disabled {
+  background: #e5e5e5;
+  color: #afafaf;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================================
+   HIZLI EŞLEŞTİRME & EŞLEŞTİRME KARTLARI
+   ========================================================= */
+.practice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.practice-header h2 {
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+.practice-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.practice-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.duo-select {
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: #fff;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+.practice-scorebar {
+  display: flex;
+  gap: 18px;
+  background: var(--surface-muted);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.practice-feedback {
+  background: var(--duo-blue-soft);
+  color: var(--duo-blue-dark);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+.practice-feedback.ok {
+  background: var(--duo-green-soft);
+  color: #3f7d00;
+}
+
+.practice-feedback.err {
+  background: var(--duo-red-soft);
+  color: var(--duo-red-dark);
+}
+
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 14px;
+}
+
+.match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tap-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-bottom: 4px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  color: var(--text);
+}
+
+.tap-card:hover:not(.matched) {
+  background: #f9fafb;
+  border-color: #cbd5e1;
+}
+
+.tap-card.selected {
+  background: var(--duo-blue-soft);
+  border-color: var(--duo-blue);
+  border-bottom-color: var(--duo-blue-dark);
+  color: var(--duo-blue-dark);
+}
+
+.tap-card.matched {
+  background: var(--duo-green-soft);
+  border-color: var(--duo-green);
+  border-bottom-color: var(--duo-green);
+  color: #3f7d00;
+  opacity: 0.55;
+  cursor: default;
+}
+
+.tap-card.wrong {
+  background: var(--duo-red-soft);
+  border-color: var(--duo-red);
+  animation: shake 0.35s ease;
+}
+
+.tap-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.tap-title {
+  font-weight: 900;
+  font-size: 0.94rem;
+  display: block;
+}
+
+.tap-text {
+  font-weight: 700;
+  font-size: 0.87rem;
+  line-height: 1.38;
+  display: block;
+}
+
+.tap-pill {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* =========================================================
+   DUOLINGO DERS OVERLAY EKRANI
+   ========================================================= */
+.lesson-overlay {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+}
+
+.lesson-topbar {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 20px 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.close-lesson-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #afafaf;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.close-lesson-btn:hover { color: var(--text); }
+
+.lesson-bar-track {
+  flex: 1;
+  height: 18px;
+}
+
+.lesson-hearts {
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--duo-red);
+  white-space: nowrap;
+}
+
+.lesson-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 20px 24px;
+}
+
+.lesson-stage-single {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.q-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--duo-purple);
+  margin-bottom: 6px;
+}
+
+.q-title {
+  font-size: 1.4rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+
+.q-prompt-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface-muted);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+
+.q-prompt-img {
+  width: 78px;
+  height: 78px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: #fff;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.q-prompt-text strong {
+  display: block;
+  font-size: 1.08rem;
+  font-weight: 900;
+}
+
+.q-prompt-text span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.mc-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mc-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  border-bottom: 4px solid var(--border);
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.12s ease;
+}
+
+.mc-opt:hover { background: #f9fafb; }
+
+.mc-opt.selected {
+  background: var(--duo-blue-soft);
+  border-color: var(--duo-blue);
+  border-bottom-color: var(--duo-blue-dark);
+  color: var(--duo-blue-dark);
+}
+
+.mc-opt.correct {
+  background: var(--duo-green-soft);
+  border-color: var(--duo-green);
+  color: #3f7d00;
+}
+
+.mc-opt.wrong {
+  background: var(--duo-red-soft);
+  border-color: var(--duo-red);
+  color: var(--duo-red-dark);
+}
+
+/* Alt Kontrol Çekmecesi */
+.lesson-footer {
+  border-top: 2px solid var(--border);
+  background: #fff;
+  padding: 18px 20px;
+  transition: background 0.2s ease;
+}
+
+.lesson-footer.is-correct {
+  background: var(--duo-green-soft);
+  border-top-color: #b8f28b;
+}
+
+.lesson-footer.is-wrong {
+  background: var(--duo-red-soft);
+  border-top-color: #ffc1c1;
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-mascot {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  background: #fff;
+}
+
+.footer-status strong {
+  font-size: 1.08rem;
+  font-weight: 900;
+  display: block;
+}
+
+.lesson-footer.is-correct .footer-status strong { color: #3f7d00; }
+.lesson-footer.is-wrong .footer-status strong { color: var(--duo-red-dark); }
+
+.footer-status p {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   ATLAS KARTLARI
+   ========================================================= */
+.atlas-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.atlas-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: var(--surface-muted);
+}
+
+.atlas-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.94rem;
+  width: 100%;
+}
+
+.atlas-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip-btn {
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: #fff;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.chip-btn.active {
+  background: var(--duo-blue);
+  border-color: var(--duo-blue-dark);
+  color: #fff;
+}
+
+.atlas-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+}
+
+.atlas-card {
+  border: 2px solid var(--border);
+  border-bottom: 4px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.atlas-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.atlas-img {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.atlas-card h3 {
+  font-size: 1.02rem;
+  font-weight: 900;
+}
+
+.atlas-sub {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.a-row {
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.a-row strong {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 900;
+  margin-bottom: 2px;
+}
+
+.a-syn { background: #ecfeff; color: #155e75; }
+.a-tar { background: #fffbeb; color: #92400e; }
+.a-fun { background: #f0fdf4; color: #166534; }
+.a-dis { background: #fff1f2; color: #9f1239; }
+
+/* =========================================================
+   KUTLAMA MODALI
+   ========================================================= */
+.celebrate-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 300;
+}
+
+.celebrate-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 30px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.celebrate-mascot {
+  width: 110px;
+  height: 110px;
+  border-radius: 26px;
+  object-fit: cover;
+  border: 4px solid var(--duo-gold);
+  margin-bottom: 12px;
+}
+
+.celebrate-card h2 {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--duo-gold);
+  text-shadow: 0 1px 0 rgba(0,0,0,0.08);
+}
+
+.celebrate-card p {
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 6px 0 18px;
+}
+
+.celebrate-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.c-box {
+  border-radius: 16px;
+  padding: 12px;
+  border: 2px solid var(--border);
+}
+
+.c-box span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.c-box strong {
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.c-xp { background: #fffbeb; border-color: var(--duo-gold); color: #b45309; }
+.c-acc { background: #f0fdf4; border-color: var(--duo-green); color: #3f7d00; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+  85% { transform: translateX(4px); }
+}
+
+@media (max-width: 1100px) {
+  .duo-app {
+    grid-template-columns: 200px 1fr;
+  }
+  .duo-right-panel {
+    display: none;
+  }
+  .mobile-stats {
+    display: flex;
+  }
+}
+
+@media (max-width: 780px) {
+  .duo-app {
+    grid-template-columns: 1fr;
+  }
+  .duo-sidebar {
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    left: 0;
+    right: 0;
+    height: auto;
+    flex-direction: row;
+    border-right: none;
+    border-top: 2px solid var(--border);
+    padding: 8px 10px;
+    z-index: 90;
+  }
+  .duo-logo, .sidebar-footer { display: none; }
+  .duo-nav { flex-direction: row; justify-content: space-around; }
+  .duo-nav-btn { flex-direction: column; gap: 2px; font-size: 0.72rem; padding: 6px 10px; }
+  .lesson-stage-wrap { grid-template-columns: 1fr; }
+  .lesson-three-stage { height: 160px; }
+  .mc-options, .match-grid { grid-template-columns: 1fr; }
+}

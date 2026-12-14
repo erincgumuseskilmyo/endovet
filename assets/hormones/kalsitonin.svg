@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ccfbf1"/>
+      <stop offset="100%" stop-color="#5eead4"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect x="6" y="6" width="148" height="148" rx="34" fill="url(#bg)"/>
+  <circle cx="34" cy="28" r="14" fill="#ffffff" opacity="0.22"/>
+  <g filter="url(#sh)">
+    
+      <path d="M80 28 L124 46 L124 84 C124 108 104 126 80 134 C56 126 36 108 36 84 L36 46 Z" fill="#0d9488" stroke="#ffffff" stroke-width="4"/>
+      <rect x="56" y="72" width="48" height="16" rx="7" fill="#ffffff"/>
+      <circle cx="56" cy="72" r="9" fill="#ffffff"/><circle cx="56" cy="88" r="9" fill="#ffffff"/>
+      <circle cx="104" cy="72" r="9" fill="#ffffff"/><circle cx="104" cy="88" r="9" fill="#ffffff"/>
+      <path d="M80 42 L80 62 M71 54 L80 63 L89 54" fill="none" stroke="#99f6e4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+  </g>
+</svg>

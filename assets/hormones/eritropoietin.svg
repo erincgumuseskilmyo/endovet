@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#fee2e2"/>
+      <stop offset="100%" stop-color="#f87171"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect x="6" y="6" width="148" height="148" rx="34" fill="url(#bg)"/>
+  <circle cx="34" cy="28" r="14" fill="#ffffff" opacity="0.22"/>
+  <g filter="url(#sh)">
+    
+      <ellipse cx="64" cy="64" rx="28" ry="22" fill="#dc2626" stroke="#ffffff" stroke-width="3"/>
+      <ellipse cx="64" cy="64" rx="13" ry="9" fill="#991b1b"/>
+      <ellipse cx="102" cy="96" rx="28" ry="22" fill="#ef4444" stroke="#ffffff" stroke-width="3"/>
+      <ellipse cx="102" cy="96" rx="13" ry="9" fill="#b91c1c"/>
+      <circle cx="108" cy="46" r="10" fill="#38bdf8" stroke="#ffffff" stroke-width="3"/>
+    
+  </g>
+</svg>

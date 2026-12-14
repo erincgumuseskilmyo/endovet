@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fcd34d"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect x="6" y="6" width="148" height="148" rx="34" fill="url(#bg)"/>
+  <circle cx="34" cy="28" r="14" fill="#ffffff" opacity="0.22"/>
+  <g filter="url(#sh)">
+    
+      <circle cx="80" cy="80" r="32" fill="#92400e" stroke="#ffffff" stroke-width="4"/>
+      <circle cx="80" cy="80" r="16" fill="#451a03"/>
+      <g stroke="#d97706" stroke-width="7" stroke-linecap="round">
+        <line x1="80" y1="22" x2="80" y2="36"/><line x1="80" y1="124" x2="80" y2="138"/>
+        <line x1="22" y1="80" x2="36" y2="80"/><line x1="124" y1="80" x2="138" y2="80"/>
+        <line x1="39" y1="39" x2="49" y2="49"/><line x1="111" y1="111" x2="121" y2="121"/>
+        <line x1="121" y1="39" x2="111" y2="49"/><line x1="49" y1="111" x2="39" y2="121"/>
+      </g>
+    
+  </g>
+</svg>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EndoVet — Veteriner Hormon Öğrenme & Eşleştirme Oyunu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="duo-app">
+    <!-- SOL GEZİNTİ MENÜSÜ (Duolingo Sidebar) -->
+    <aside class="duo-sidebar">
+      <div class="duo-logo">
+        <img src="assets/images/mascot_pixel_idle.png" alt="EndoVet Maskot" class="logo-avatar pixel-art" />
+        <span>EndoVet</span>
+      </div>
+
+      <nav class="duo-nav" aria-label="Ana Menü">
+        <button class="duo-nav-btn active" data-view="learn">
+          <span class="nav-ico">🏠</span>
+          <span>ÖĞREN</span>
+        </button>
+        <button class="duo-nav-btn" data-view="practice">
+          <span class="nav-ico">⚡</span>
+          <span>HIZLI EŞLEŞTİR</span>
+        </button>
+        <button class="duo-nav-btn" data-view="atlas">
+          <span class="nav-ico">📚</span>
+          <span>HORMON ATLASI</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sound-pill" id="soundToggleBtn" aria-label="Ses Aç/Kapat">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Ses Açık</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ORTA ANA İÇERİK -->
+    <main class="duo-main">
+      <!-- Mobil Üst İstatistik Şeridi -->
+      <div class="mobile-stats">
+        <span class="m-stat">🔥 <strong id="mStreakVal">1</strong></span>
+        <span class="m-stat">⚡ <strong id="mXpVal">0</strong> XP</span>
+        <span class="m-stat">❤️ <strong id="mHeartsVal">5</strong></span>
+      </div>
+
+      <!-- =====================================================
+           GÖRÜNÜM 1: DUOLINGO ÖĞRENME YOLU (SKILL PATH)
+           ===================================================== -->
+      <section class="page-view active" id="view-learn">
+        <div class="welcome-hero">
+          <img src="assets/images/mascot_pixel_idle.png" alt="EndoVet Maskot" class="hero-mascot pixel-art" />
+          <div class="hero-bubble">
+            <strong>Hoş geldin! 🐾</strong>
+            <p>Hormonları, sentezlendikleri organları, hedef dokularını ve azlık/fazlalık problemlerini adım adım ustalaşarak eşleştir!</p>
+          </div>
+        </div>
+
+        <div class="learning-path" id="learningPath"></div>
+      </section>
+
+      <!-- =====================================================
+           GÖRÜNÜM 2: HIZLI EŞLEŞTİRME ARENASI
+           ===================================================== -->
+      <section class="page-view" id="view-practice">
+        <div class="practice-header">
+          <div>
+            <h2>⚡ Hızlı Eşleştirme Arenası</h2>
+            <p>İstediğin boyutu seç, her hormona özel görselli kartları eşleştir ve ekstra XP kazan!</p>
+          </div>
+          <button class="duo-btn duo-btn-blue duo-btn-sm" id="practiceRestartBtn">🔄 YENİ TUR</button>
+        </div>
+
+        <div class="practice-filters">
+          <select id="practiceDimSelect" class="duo-select">
+            <option value="synthesis">🏭 Sentezlendiği Yer</option>
+            <option value="target">🎯 Etkilediği Organ</option>
+            <option value="function">⚙️ Temel Görevleri</option>
+            <option value="disorderSummary">🩺 Azlığı / Fazlalığı</option>
+            <option value="mixed">🎲 Karışık (Hepsi)</option>
+          </select>
+
+          <select id="practiceCatSelect" class="duo-select"></select>
+        </div>
+
+        <div class="practice-scorebar">
+          <span>Puan: <strong id="pScoreVal">0</strong></span>
+          <span>Seri: <strong id="pComboVal">x1</strong></span>
+          <span>Peş Peşe: <strong id="pStreakFiveVal">🔥 0/5</strong></span>
+          <span>Eşleşme: <strong id="pProgressVal">0 / 6</strong></span>
+        </div>
+
+        <div class="practice-feedback" id="practiceFeedback">
+          Soldan bir hormon, sağdan ona ait özelliği seçerek eşleştir!
+        </div>
+
+        <div class="match-grid">
+          <div class="match-col" id="practiceLeftCol"></div>
+          <div class="match-col" id="practiceRightCol"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           GÖRÜNÜM 3: HORMON & ORGAN ATLASI
+           ===================================================== -->
+      <section class="page-view" id="view-atlas">
+        <div class="practice-header">
+          <div>
+            <h2>📚 Hormon ve Organ Atlası</h2>
+            <p>Her hormonun özel görseli, sentez organı, hedef organı, görevleri ve klinik bozuklukları.</p>
+          </div>
+        </div>
+
+        <div class="atlas-toolbar">
+          <div class="atlas-search">
+            <span>🔍</span>
+            <input type="text" id="atlasSearchInput" placeholder="Hormon, organ veya hastalık ara (örn. Akromegali, İnsülin, Tiroid)..." />
+          </div>
+          <div class="atlas-chips" id="atlasChips"></div>
+        </div>
+
+        <div class="atlas-cards" id="atlasGrid"></div>
+      </section>
+    </main>
+
+    <!-- SAĞ PANEL: İSTATİSTİKLER + GÜNLÜK HEDEF + GÜNÜN HORMONU -->
+    <aside class="duo-right-panel">
+      <div class="stats-strip">
+        <div class="s-badge s-streak" title="Günlük Seri">🔥 <span id="streakVal">1</span></div>
+        <div class="s-badge s-xp" title="Toplam XP">⚡ <span id="xpVal">0</span></div>
+        <div class="s-badge s-hearts" title="Canlar">❤️ <span id="heartsVal">5</span></div>
+      </div>
+
+      <!-- GÜNLÜK HEDEF -->
+      <div class="widget-card">
+        <div class="widget-head">
+          <span class="w-title">🎯 Günlük Hedef</span>
+          <span class="w-xp-goal" id="dailyGoalText">0 / 150 XP</span>
+        </div>
+        <div class="duo-progress-track">
+          <div class="duo-progress-fill" id="dailyGoalBar" style="width: 0%"></div>
+        </div>
+        <div class="mastery-mini">
+          <span>🏆 Ustalık: <strong id="masteryVal">0 / 24</strong> hormon</span>
+        </div>
+      </div>
+
+      <!-- HORMON ÖNİZLEME KARTI -->
+      <div class="widget-card spotlight-card" id="spotlightCard">
+        <div class="widget-head">
+          <span class="w-title">🔬 Hormon Kartı</span>
+          <span class="w-hint" id="spotStruct">Polipeptid</span>
+        </div>
+        <div class="spot-visual-row">
+          <img src="assets/hormones/gh.svg" alt="Hormon Görseli" class="spot-img" id="spotImg" />
+          <div class="spot-info">
+            <strong id="spotName">Büyüme Hormonu (GH)</strong>
+            <span id="spotSynthesis">🏭 Ön hipofiz</span>
+          </div>
+        </div>
+        <p class="spot-desc" id="spotTarget">🎯 Tüm vücut, karaciğer ve kemik dokusu</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       DUOLINGO DERS EKRANI (FULL-SCREEN OVERLAY)
+       ========================================================= -->
+  <div class="lesson-overlay hidden" id="lessonOverlay" role="dialog" aria-modal="true">
+    <div class="lesson-topbar">
+      <button class="close-lesson-btn" id="closeLessonBtn" title="Dersten Çık">✕</button>
+      <div class="duo-progress-track lesson-bar-track">
+        <div class="duo-progress-fill" id="lessonProgressFill" style="width: 0%"></div>
+      </div>
+      <div class="lesson-streak-pill" id="lessonStreakPill" title="5 Peş Peşe Doğru = Aferin!">🔥 0/5</div>
+      <div class="lesson-hearts" id="lessonHeartsDisplay">❤️ 5</div>
+    </div>
+
+    <div class="lesson-body">
+      <div class="lesson-stage-single">
+        <div class="lesson-question-area" id="lessonQuestionArea"></div>
+      </div>
+    </div>
+
+    <!-- Duolingo Alt Kontrol & Geri Bildirim Çekmecesi -->
+    <div class="lesson-footer" id="lessonFooter">
+      <div class="footer-inner">
+        <div class="footer-status" id="footerStatus">
+          <img src="assets/images/mascot_pixel_idle.png" alt="Maskot" class="footer-mascot pixel-art" id="footerMascot" />
+          <div>
+            <strong id="footerTitle">Hazır mısın?</strong>
+            <p id="footerDetail">Doğru seçeneği işaretle ve kontrol et!</p>
+          </div>
+        </div>
+        <button class="duo-btn duo-btn-green" id="lessonActionBtn">KONTROL ET</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DERS TAMAMLANDI KUTLAMA MODALI -->
+  <div class="celebrate-backdrop hidden" id="celebrateModal">
+    <div class="celebrate-card">
+      <img src="assets/images/mascot_pixel_aferin.png" alt="Tebrikler Maskot" class="celebrate-mascot pixel-art" />
+      <h2 id="celebrateTitle">Ders Tamamlandı! 🎉</h2>
+      <p id="celebrateSub">Harika bir endokrin performansı!</p>
+
+      <div class="celebrate-stats">
+        <div class="c-box c-xp">
+          <span>KAZANILAN XP</span>
+          <strong id="celebrateXp">+50 XP</strong>
+        </div>
+        <div class="c-box c-acc">
+          <span>DOĞRULUK</span>
+          <strong id="celebrateAcc">%100</strong>
+        </div>
+      </div>
+
+      <button class="duo-btn duo-btn-green duo-btn-full" id="celebrateContinueBtn">YOLA DEVAM ET</button>
+    </div>
+  </div>
+
+  <!-- 5 PEŞ PEŞE DOĞRU: PİKSEL MASKOT "AFERİN!" ANİMASYONU -->
+  <div class="aferin-overlay hidden" id="aferinOverlay" role="status" aria-live="polite">
+    <div class="aferin-confetti" id="aferinConfetti"></div>
+    <div class="aferin-stage">
+      <div class="aferin-bubble">
+        <span class="aferin-title">AFERİN! 👏</span>
+        <span class="aferin-sub" id="aferinSubText">🔥 5 PEŞ PEŞE DOĞRU!</span>
+      </div>
+      <img src="assets/images/mascot_pixel_aferin.png" alt="Aferin Piksel Maskot" class="aferin-mascot pixel-art" />
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
