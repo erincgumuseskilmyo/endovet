@@ -158,11 +158,11 @@ const HORMONES_DATA = [
     synthesis: "Hipotalamus (arka hipofizden salınır)",
     target: "Böbrekler ve arteriyoller",
     function: "Böbreklerden suyun geri emilimini sağlayarak idrarla su atılımını azaltır, kan hacmini korur ve arteriyolleri daraltarak kan basıncını destekler.",
-    disorder: "Yeterince salınmadığında böbreklerden su geri emilimi aksar ve Diabetes insipidus (yalancı diyabet) ortaya çıkar.",
-    disorderSummary: "Azlığı: Diabetes insipidus (yalancı diyabet)",
+    disorder: "Yeterince salınmadığında böbreklerden su geri emilemez, aşırı sulu idrar atılır (Şekersiz diyabet / Diabetes insipidus).",
+    disorderSummary: "Azlığı: Böbreklerden su geri emilememesi (Diabetes insipidus / Şekersiz diyabet)",
     clinicalCases: [
       {
-        condition: "Böbreklerden su geri emiliminin aksamasıyla oluşan Diabetes insipidus (yalancı diyabet)",
+        condition: "Böbreklerden su geri emiliminin aksaması ve aşırı sulu idrar çıkışı (Diabetes insipidus / Şekersiz diyabet)",
         type: "az",
         label: "ADH (Vazopressin) Azlığı"
       }
